@@ -2,6 +2,7 @@
 name: Bug
 about: Something is broken. Say what people experience, how many, since when, and whether money or data was lost.
 title: ""
+labels: needs-triage
 type: Bug
 ---
 
