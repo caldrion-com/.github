@@ -54,7 +54,7 @@ d1-backup (nightly D1 backups to R2).
 
 ### How we work
 
-- **Issue forms.** Every repository uses the organization's issue forms: Bug, Feature, Task, Epic and Initiative. New bugs and feature requests start with `needs-triage`.
+- **Issue forms.** Every repository offers the organization's issue templates: Bug, Feature request, Work item, Decision needed, Epic and Initiative. New bugs and feature requests start with `needs-triage`.
 - **Hierarchy.** Work is organised with issue types and sub-issues: **Initiative** (a portfolio outcome over a quarter or more) › **Epic** (a shippable body of work) › **Feature / Task / Bug**. Blocking work is recorded as issue dependencies.
 - **Project boards.** Each product has a GitHub Project with Status (Backlog, Ready, In progress, In review, Done), Priority (P0–P3), Size (XS–XL) and two-week iterations. A portfolio board rolls them up; the boards are visible to organization members.
 - **Pull requests** link their issue with `Closes #<n>` and follow the [pull request template](https://github.com/caldrion-com/.github/blob/main/.github/pull_request_template.md).
