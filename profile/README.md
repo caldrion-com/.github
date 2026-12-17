@@ -22,14 +22,14 @@ invest permanent family capital from our own balance sheet.
 
 ### What we invest in
 
-| Pillar | Focus |
-| --- | --- |
-| [Real Estate](https://www.caldrion.com/realestate) | Value-add multifamily, light industrial and specialty real estate in US markets |
-| [Private Credit](https://www.caldrion.com/privatecredit) | First-lien senior secured loans: bridge, construction, asset-based and NAV lending |
-| [Private Equity](https://www.caldrion.com/privateequity) | Lower middle market North American businesses: family successions, MBOs and carve-outs |
-| [Digital Assets](https://www.caldrion.com/digital-assets) | Proprietary strategies with institutional-grade custody |
-| [Art & Collectibles](https://www.caldrion.com/artandcollectibles) | Post-war and contemporary art, collector cars, watches and fine wine, acquired by private treaty |
-| [Venture Capital](https://ventures.caldrion.com) | Capital and company creation through Caldrion Ventures, our venture studio |
+| Pillar | Focus | Site |
+| --- | --- | --- |
+| [Real Estate](https://www.caldrion.com/realestate) | Value-add multifamily, light industrial and specialty real estate in US markets | [realestate.caldrion.com](https://realestate.caldrion.com) |
+| [Private Credit](https://www.caldrion.com/privatecredit) | First-lien senior secured loans: bridge, construction, asset-based and NAV lending | [privatecredit.caldrion.com](https://privatecredit.caldrion.com) |
+| [Private Equity](https://www.caldrion.com/privateequity) | Lower middle market North American businesses: family successions, MBOs and carve-outs | [privateequity.caldrion.com](https://privateequity.caldrion.com) |
+| [Digital Assets](https://www.caldrion.com/digital-assets) | Proprietary strategies with institutional-grade custody | [digitalassets.caldrion.com](https://digitalassets.caldrion.com) |
+| [Art & Collectibles](https://www.caldrion.com/artandcollectibles) | Post-war and contemporary art, collector cars, watches and fine wine, acquired by private treaty | [artandcollectibles.caldrion.com](https://artandcollectibles.caldrion.com) |
+| [Venture Capital](https://ventures.caldrion.com) | Capital and company creation through Caldrion Ventures, our venture studio | [ventures.caldrion.com](https://ventures.caldrion.com) |
 
 ### What we build
 
@@ -37,7 +37,8 @@ Caldrion Ventures, our venture studio, builds and runs these products. Repositor
 
 | Product | What it is | Live | Repositories |
 | --- | --- | --- | --- |
-| Caldrion | The Caldrion LLC website | [www.caldrion.com](https://www.caldrion.com) | caldrion-com |
+| Caldrion | The Caldrion LLC website, Caldrion Ventures and the five investment-area sites above | [www.caldrion.com](https://www.caldrion.com) · [ventures.caldrion.com](https://ventures.caldrion.com) | caldrion-com |
+| Talvenue | Applicant tracking and branded careers sites, one per company | [careers.caldrion.com](https://careers.caldrion.com) | talvenue |
 | Optimal Case | Compare Manhattan and Hamptons apartments by true cost, estimate cash to buy, test a property's numbers | [www.optimalcase.com](https://www.optimalcase.com) | optimalcase-com · optimalcase-apple (iPhone, iPad, Android) |
 | Fitness Jesus | Three real places to move in New York City, matched to mood, budget and neighbourhood | [www.fitnessjesus.com](https://www.fitnessjesus.com) | fitnessjesus-com · fitnessjesus-apple (iPhone, Apple Watch) |
 | Slots at Sea | A guide to cruise ship casinos | [www.slotsatsea.com](https://www.slotsatsea.com) | slotsatsea-com · slotsatsea-apple (iPhone, Apple Watch) |
@@ -46,11 +47,11 @@ Caldrion Ventures, our venture studio, builds and runs these products. Repositor
 | Addicted2Fluffy | Official site of Fluffy, Upper East Side nightlife host | [addicted2fluffy.com](https://addicted2fluffy.com) | addicted2fluffy-com |
 | CRM and Relay | The studio CRM (console, REST API, MCP server) and its app for iPhone, iPad, Apple Watch, Android and Wear OS (in development) | — | crm · relay-apple |
 
-**Studio platform:** venture-template (starting point for every venture: Hono + TypeScript on Cloudflare Workers, D1) ·
-studio-kit (shared measurement and security layer) ·
-coding-best-practices (how every repo is built) ·
+**Studio platform:** every venture starts from a shared website template (Hono + TypeScript on Cloudflare Workers,
+D1) and runs on four shared repositories: studio-kit (shared measurement and security layer) ·
 watchdog (synthetic monitoring every 5 minutes) ·
-d1-backup (nightly D1 backups to R2).
+d1-backup (nightly D1 backups to R2) ·
+project-sweeper (keeps every issue and pull request on its project board, and posts weekly board status).
 
 ### How we work
 
