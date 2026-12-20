@@ -39,13 +39,13 @@ Caldrion Ventures, our venture studio, builds and runs these products. Repositor
 | --- | --- | --- | --- |
 | Caldrion | The Caldrion LLC website, Caldrion Ventures and the five investment-area sites above | [www.caldrion.com](https://www.caldrion.com) · [ventures.caldrion.com](https://ventures.caldrion.com) | caldrion-com |
 | Talvenue | Applicant tracking and branded careers sites, one per company | [careers.caldrion.com](https://careers.caldrion.com) | talvenue |
-| Optimal Case | Compare Manhattan and Hamptons apartments by true cost, estimate cash to buy, test a property's numbers | [www.optimalcase.com](https://www.optimalcase.com) | optimalcase-com · optimalcase-apple (iPhone, iPad, Android) |
-| Fitness Jesus | Three real places to move in New York City, matched to mood, budget and neighbourhood | [www.fitnessjesus.com](https://www.fitnessjesus.com) | fitnessjesus-com · fitnessjesus-apple (iPhone, Apple Watch) |
-| Slots at Sea | A guide to cruise ship casinos | [www.slotsatsea.com](https://www.slotsatsea.com) | slotsatsea-com · slotsatsea-apple (iPhone, Apple Watch) |
+| Optimal Case | Compare Manhattan and Hamptons apartments by true cost, estimate cash to buy, test a property's numbers | [www.optimalcase.com](https://www.optimalcase.com) · [App Store](https://apps.apple.com/us/app/optimal-case/id6834691184) · [Google Play](https://play.google.com/store/apps/details?id=com.caldrion.optimalcase) | optimalcase-com · optimalcase-apple (iPhone, iPad, Android) |
+| Fitness Jesus | Three real places to move in New York City, matched to mood, budget and neighbourhood | [www.fitnessjesus.com](https://www.fitnessjesus.com) · [App Store](https://apps.apple.com/us/app/fitness-jesus/id6835095406) · [Google Play](https://play.google.com/store/apps/details?id=com.caldrion.fitnessjesus) | fitnessjesus-com · fitnessjesus-apple (iPhone, Apple Watch, Android) |
+| Slots at Sea | A guide to cruise ship casinos | [www.slotsatsea.com](https://www.slotsatsea.com) · [App Store](https://apps.apple.com/us/app/slots-at-sea/id6834844624) · [Google Play](https://play.google.com/store/apps/details?id=com.caldrion.slotsatsea) | slotsatsea-com · slotsatsea-apple (iPhone, Apple Watch, Android) |
 | Inverth | Website of Inverth Commercial Holdings LLC, commercial property leasing across the US | [inverth.com](https://inverth.com) | inverth-realestate-web |
 | TechFusion Data Labs | Website of TechFusion's frontier forensics division | [techfusiondatalabs.com](https://techfusiondatalabs.com) | techfusiondatalabs-com |
 | Addicted2Fluffy | Official site of Fluffy, Upper East Side nightlife host | [addicted2fluffy.com](https://addicted2fluffy.com) | addicted2fluffy-com |
-| CRM and Relay | The studio CRM (console, REST API, MCP server) and its app for iPhone, iPad, Apple Watch, Android and Wear OS (in development) | — | crm · relay-apple |
+| CRM and Relay | The studio CRM (console, REST API, MCP server) and its app, Relay: Android 1.0 is live on Google Play; iPhone, iPad, Apple Watch and Wear OS are in development | [Google Play](https://play.google.com/store/apps/details?id=com.caldrion.relay) | crm · relay-apple |
 
 **Studio platform:** every venture starts from a shared website template (Hono + TypeScript on Cloudflare Workers,
 D1) and runs on four shared repositories: studio-kit (shared measurement and security layer) ·
