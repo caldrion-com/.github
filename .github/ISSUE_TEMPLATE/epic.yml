@@ -1,6 +1,5 @@
 name: Epic
 description: A shippable body of work made of Features, Tasks and Bugs (usually weeks, not months).
-title: ""
 type: Epic
 labels: [needs-triage]
 body:
