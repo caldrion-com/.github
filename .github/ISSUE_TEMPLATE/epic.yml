@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         An Epic groups Features, Tasks and Bugs as **sub-issues** and is itself a sub-issue of an **Initiative**. Hierarchy: Initiative › Epic › Feature / Task / Bug.
+
+        **Keep it safe to post.** Never paste passwords, keys, tokens or anyone's personal details here. Report a security problem in private through the [contact form](https://www.caldrion.com/contact), not in an issue.
   - type: textarea
     id: outcome
     attributes:
