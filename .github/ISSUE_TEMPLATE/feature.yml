@@ -3,6 +3,10 @@ description: Propose a new capability or an improvement to an existing one.
 type: Feature
 labels: ["needs-triage"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Keep it safe to post.** Never paste passwords, keys, tokens or anyone's personal details here. Report a security problem in private through the [contact form](https://www.caldrion.com/contact), not in an issue.
   - type: textarea
     id: problem
     attributes:

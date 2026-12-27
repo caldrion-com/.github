@@ -3,6 +3,10 @@ description: A portfolio-level outcome spanning a quarter or more; parent of Epi
 type: Initiative
 labels: [needs-triage]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Keep it safe to post.** Never paste passwords, keys, tokens or anyone's personal details here. Report a security problem in private through the [contact form](https://www.caldrion.com/contact), not in an issue.
   - type: textarea
     id: outcome
     attributes:
