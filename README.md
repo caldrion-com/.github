@@ -60,6 +60,8 @@ There is nothing to install or build. No environment variables or secrets.
 
 Changes take effect as soon as they reach `main`: the profile on https://github.com/caldrion-com updates at once, and the default templates apply to every repository without its own. This repository must stay **public** for GitHub to use it and show the profile. A repository with its own `.github/ISSUE_TEMPLATE/` folder or pull request template uses those instead.
 
+Issues are turned off on this repository itself (decided 28 Dec 2026). It is the organization's only public repository, so an issue here would be public to anyone, and a security report or personal details could end up posted in the open. Work on this repository is tracked in pull requests and the internal backlog; questions and private reports go to the [contact form](https://www.caldrion.com/contact). The default issue templates still apply to the other repositories.
+
 ## Related repositories
 
 - [All caldrion-com repositories](https://github.com/orgs/caldrion-com/repositories) (the profile describes them).
