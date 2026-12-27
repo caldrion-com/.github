@@ -3,7 +3,9 @@
 #   1. every YAML file parses;
 #   2. issue forms (.github/ISSUE_TEMPLATE/*.yml) have the shape GitHub needs to show them;
 #   3. the issue chooser config (.github/ISSUE_TEMPLATE/config.yml) is well formed;
-#   4. the organisation profile (profile/README.md) exists, and every local file a Markdown file
+#   4. Markdown issue templates (.github/ISSUE_TEMPLATE/*.md) have front matter with name and about, a known issue
+#      type and a list of labels;
+#   5. the organisation profile (profile/README.md) exists, and every local file a Markdown file
 #      links to (links, images, HTML src/href) exists.
 # Run from anywhere: ruby scripts/check-repo.rb [root]. The root defaults to this repository; the self-test
 # (scripts/check-repo-test.rb) passes fixture folders. Exits 1 and lists each problem when anything is wrong.
@@ -102,6 +104,35 @@ Dir.glob(".github/ISSUE_TEMPLATE/config.{yml,yaml}").each do |f|
     end
     %w[name url about].each { |k| problems << "#{at}: '#{k}' must be a non-empty string" unless str.(link[k]) }
     problems << "#{at}: url must start with https://" if str.(link["url"]) && !link["url"].start_with?("https://")
+  end
+end
+
+# Markdown issue templates: GitHub reads the --- front matter and silently leaves a template out of the chooser when
+# it is broken, so check it here. Issue types are the organisation's (Settings > Planning > Issue types, 28 Dec 2026).
+ISSUE_TYPES = %w[Task Bug Feature Epic Initiative].freeze
+Dir.glob(".github/ISSUE_TEMPLATE/*.md").sort.each do |f|
+  checked += 1
+  m = File.read(f, encoding: "UTF-8").match(/\A---\r?\n(.*?)^---\s*$/m)
+  unless m
+    problems << "#{f}: must start with a --- front matter block"
+    next
+  end
+  begin
+    fm = YAML.safe_load(m[1])
+  rescue Psych::Exception => e
+    problems << "#{f}: front matter YAML does not parse: #{e.message}"
+    next
+  end
+  unless fm.is_a?(Hash)
+    problems << "#{f}: front matter must be a mapping"
+    next
+  end
+  %w[name about].each { |k| problems << "#{f}: '#{k}' must be a non-empty string" unless str.(fm[k]) }
+  if fm.key?("type") && !ISSUE_TYPES.include?(fm["type"])
+    problems << "#{f}: type '#{fm['type']}' is not one of the organisation's issue types (#{ISSUE_TYPES.join(', ')})"
+  end
+  if fm.key?("labels") && !(fm["labels"].is_a?(Array) && fm["labels"].all? { |l| str.(l) })
+    problems << "#{f}: 'labels' must be a list of strings"
   end
 end
 
