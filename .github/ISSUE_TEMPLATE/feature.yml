@@ -1,6 +1,5 @@
 name: Feature request
 description: Propose a new capability or an improvement to an existing one.
-title: ""
 type: Feature
 labels: ["needs-triage"]
 body:
