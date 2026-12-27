@@ -47,6 +47,11 @@ Caldrion Ventures, our venture studio, builds and runs these products. Repositor
 | Addicted2Fluffy | Official site of Fluffy, Upper East Side nightlife host | [addicted2fluffy.com](https://addicted2fluffy.com) | addicted2fluffy-com |
 | CRM and Relay | The studio CRM (console, REST API, MCP server) and its app, Relay: Android 1.0 is live on Google Play; iPhone, iPad, Apple Watch and Wear OS are in development | [Google Play](https://play.google.com/store/apps/details?id=com.caldrion.relay) | crm · relay-apple |
 
+<!-- Left out on purpose until they launch (checked 28 Dec 2026): newco-aged-care (internal drafts of an in-home aged
+care business, nothing registered), caldrion-ventures-apps-wedlock (Wedlock, a daily drama app concept: first version
+in App Review, nothing on sale, name not cleared) and publishing (the publishing house, its titles still in draft or
+planning). Add each to the table once it is live. -->
+
 **Studio platform:** every venture starts from a shared website template (Hono + TypeScript on Cloudflare Workers,
 D1) and runs on four shared repositories: studio-kit (shared measurement and security layer) ·
 watchdog (synthetic monitoring every 5 minutes) ·
