@@ -5,14 +5,15 @@
 #   3. the issue chooser config (.github/ISSUE_TEMPLATE/config.yml) is well formed;
 #   4. the organisation profile (profile/README.md) exists, and every local file a Markdown file
 #      links to (links, images, HTML src/href) exists.
-# Run from anywhere: ruby scripts/check-repo.rb. Exits 1 and lists each problem when anything is wrong.
+# Run from anywhere: ruby scripts/check-repo.rb [root]. The root defaults to this repository; the self-test
+# (scripts/check-repo-test.rb) passes fixture folders. Exits 1 and lists each problem when anything is wrong.
 require "yaml"
 
 # ci-local runs this in a cleared environment (no LANG), where Ruby would read files as US-ASCII and stop on the
 # first non-ASCII character. The repo's files are UTF-8.
 Encoding.default_external = Encoding::UTF_8
 
-ROOT = File.expand_path("..", __dir__)
+ROOT = File.expand_path(ARGV[0] || File.join(__dir__, ".."))
 Dir.chdir(ROOT)
 problems = []
 checked = 0
