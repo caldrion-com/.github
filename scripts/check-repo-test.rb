@@ -44,9 +44,13 @@ CASES = [
   ["a non-https contact link", { ".github/ISSUE_TEMPLATE/config.yml" => CONFIG.sub("https://", "http://") },
    /contact_links\[0\]: url must start with https:\/\//],
   ["a missing linked file", { "docs/guide.md" => nil }, /profile\/README\.md: links to '\.\.\/docs\/guide\.md', which does not exist/],
+  ["a past quarter option",
+   { ".github/ISSUE_TEMPLATE/bug.yml" => FORM + "  - type: dropdown\n    id: quarter\n    attributes:\n      label: Target quarter\n" \
+                                                "      options:\n        - Q1 2027\n        - Q2 2027\n" },
+   /option 'Q1 2027' is a past quarter \(the current quarter is Q2 2027\)/, { "CHECK_REPO_TODAY" => "2027-04-01" }],
 ].freeze
 
-def run_on(files)
+def run_on(files, env = {})
   Dir.mktmpdir("check-repo-test-") do |dir|
     files.each do |path, text|
       next if text.nil?
@@ -54,7 +58,7 @@ def run_on(files)
       FileUtils.mkdir_p(File.dirname(full))
       File.write(full, text)
     end
-    out, status = Open3.capture2e(RbConfig.ruby, CHECKER, dir)
+    out, status = Open3.capture2e(env, RbConfig.ruby, CHECKER, dir)
     [out, status.exitstatus]
   end
 end
@@ -73,8 +77,8 @@ end
 
 out, code = run_on(CLEAN)
 report.("a clean folder passes", code.zero? && out.include?("0 fail"), "exit #{code}\n#{out}")
-CASES.each do |name, change, message|
-  out, code = run_on(CLEAN.merge(change))
+CASES.each do |name, change, message, env = {}|
+  out, code = run_on(CLEAN.merge(change), env)
   report.("#{name} fails with its message", code == 1 && out.match?(message), "exit #{code}\n#{out}")
 end
 
