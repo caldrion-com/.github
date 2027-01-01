@@ -50,6 +50,8 @@ CASES = [
    { ".github/ISSUE_TEMPLATE/bug.yml" => FORM + "  - type: dropdown\n    id: quarter\n    attributes:\n      label: Target quarter\n" \
                                                 "      options:\n        - Q1 2027\n        - Q2 2027\n" },
    /option 'Q1 2027' is a past quarter \(the current quarter is Q2 2027\)/, { "CHECK_REPO_TODAY" => "2027-04-01" }],
+  ["a CHECK_REPO_TODAY that is not YYYY-MM-DD", {}, /\ACHECK_REPO_TODAY must be YYYY-MM-DD\n\z/,
+   { "CHECK_REPO_TODAY" => "2027-4-1" }],
 ].freeze
 
 def run_on(files, env = {})

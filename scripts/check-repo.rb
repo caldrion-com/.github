@@ -36,14 +36,22 @@ yaml_files.each do |f|
   end
 end
 
-TODAY = ENV["CHECK_REPO_TODAY"].to_s.empty? ? Time.now.utc.to_date : Date.iso8601(ENV["CHECK_REPO_TODAY"])
+today = ENV["CHECK_REPO_TODAY"].to_s
+TODAY = if today.empty?
+  Time.now.utc.to_date
+else
+  begin
+    raise Date::Error unless today.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+    Date.iso8601(today)
+  rescue Date::Error
+    abort "CHECK_REPO_TODAY must be YYYY-MM-DD"
+  end
+end
 CURRENT_QUARTER = TODAY.year * 4 + (TODAY.month - 1) / 3
 quarter_label = "Q#{CURRENT_QUARTER % 4 + 1} #{CURRENT_QUARTER / 4}"
 
 FIELD_TYPES = %w[markdown textarea input dropdown checkboxes].freeze
 QUARTER = /\AQ([1-4]) (\d{4})\z/
-now = Time.now.utc
-CURRENT_QUARTER = now.year * 4 + (now.month - 1) / 3
 str = ->(v) { v.is_a?(String) && !v.strip.empty? }
 
 Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
