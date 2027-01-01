@@ -7,8 +7,7 @@
 #   3. the issue chooser config (.github/ISSUE_TEMPLATE/config.yml) is well formed;
 #   4. Markdown issue templates (.github/ISSUE_TEMPLATE/*.md) have front matter with name and about, a known issue
 #      type and a list of labels;
-#   5. no dropdown offers a quarter ("Qn YYYY") that has already ended (UTC), so a hand-edited list cannot go stale;
-#   6. the organisation profile (profile/README.md) exists, and every local file a Markdown file
+#   5. the organisation profile (profile/README.md) exists, and every local file a Markdown file
 #      links to (links, images, HTML src/href) exists.
 # Run from anywhere: ruby scripts/check-repo.rb [root]. The root defaults to this repository; the self-test
 # (scripts/check-repo-test.rb) passes fixture folders. Exits 1 and lists each problem when anything is wrong.
@@ -42,8 +41,6 @@ quarter_label = "Q#{CURRENT_QUARTER % 4 + 1} #{CURRENT_QUARTER / 4}"
 
 FIELD_TYPES = %w[markdown textarea input dropdown checkboxes].freeze
 QUARTER = /\AQ([1-4]) (\d{4})\z/
-now = Time.now.utc
-CURRENT_QUARTER = now.year * 4 + (now.month - 1) / 3
 str = ->(v) { v.is_a?(String) && !v.strip.empty? }
 
 Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
@@ -87,18 +84,13 @@ Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
     opts = attrs["options"]
     Array(opts).each do |o|
       label = o.is_a?(Hash) ? o["label"] : o
-      next unless label.is_a?(String) && (m = label.strip.match(/\AQ([1-4]) (\d{4})\z/))
+      next unless label.is_a?(String) && (m = label.strip.match(QUARTER))
       next unless m[2].to_i * 4 + m[1].to_i - 1 < CURRENT_QUARTER
       problems << "#{at}: option '#{label.strip}' is a past quarter (the current quarter is #{quarter_label}); drop it"
     end
     case item["type"]
     when "dropdown"
       problems << "#{at}: dropdown needs a non-empty 'attributes.options' list" unless opts.is_a?(Array) && !opts.empty?
-      Array(opts).each do |o|
-        m = o.to_s.strip.match(QUARTER)
-        next unless m && m[2].to_i * 4 + m[1].to_i - 1 < CURRENT_QUARTER
-        problems << "#{at}: option '#{o}' is a quarter that has ended; remove it and add the next one"
-      end
     when "checkboxes"
       unless opts.is_a?(Array) && !opts.empty? && opts.all? { |o| o.is_a?(Hash) && str.(o["label"]) }
         problems << "#{at}: checkboxes need 'attributes.options', each with a 'label'"
