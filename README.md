@@ -18,7 +18,7 @@ The special `.github` repository of the [caldrion-com](https://github.com/caldri
 - Issue chooser links (`config.yml`): Caldrion website (https://www.caldrion.com); Contact Caldrion (https://www.caldrion.com/contact). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
-- Offline pull request checks (`.ci-local`, `scripts/check-repo.rb`): YAML parses, issue forms and their config have the shape GitHub needs, the Markdown templates' front matter is complete, the profile exists, and every local file a Markdown file links to is there.
+- Offline pull request checks (`.ci-local`, `scripts/check-repo.rb`): YAML parses, issue forms and their config have the shape GitHub needs, no issue-form option names a quarter ("Qn YYYY") that has already ended (UTC), the Markdown templates' front matter is complete, the profile exists, and every local file a Markdown file links to is there. A self-test (`scripts/check-repo-test.rb`), which `.ci-local` runs second, checks that each rule still fires on a fixture that breaks it.
 
 ## Tech stack
 
@@ -41,6 +41,7 @@ profile/caldrion-mark.png                   the organization's mark, used by the
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 scripts/check-repo.rb                       the offline repository check
+scripts/check-repo-test.rb                  self-test: each check rule fires on a fixture that breaks it
 ```
 
 ## Getting started
@@ -50,7 +51,8 @@ Prerequisites: write access to `caldrion-com/.github` and the GitHub CLI (`gh`) 
 ```sh
 gh repo clone caldrion-com/.github
 cd .github
-ruby scripts/check-repo.rb   # the same check pull requests run
+ruby scripts/check-repo.rb        # the same check pull requests run
+ruby scripts/check-repo-test.rb   # its self-test, which pull requests run second
 # edit profile/README.md or a file under .github/, then open a pull request
 ```
 
