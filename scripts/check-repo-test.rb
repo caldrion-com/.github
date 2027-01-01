@@ -50,6 +50,10 @@ CASES = [
    { ".github/ISSUE_TEMPLATE/bug.yml" => FORM + "  - type: dropdown\n    id: quarter\n    attributes:\n      label: Target quarter\n" \
                                                 "      options:\n        - Q1 2027\n        - Q2 2027\n" },
    /option 'Q1 2027' is a past quarter \(the current quarter is Q2 2027\)/, { "CHECK_REPO_TODAY" => "2027-04-01" }],
+  ["issue forms whose safety notes differ",
+   { ".github/ISSUE_TEMPLATE/bug.yml" => FORM.sub("value: Thanks for the report.", "value: \"**Keep it safe to post.** Use the contact form.\""),
+     ".github/ISSUE_TEMPLATE/idea.yml" => FORM.sub("value: Thanks for the report.", "value: \"**Keep it safe to post.** Use the form.\"") },
+   /\.yml: the '\*\*Keep it safe to post\.\*\*' note differs from the other issue forms'/],
 ].freeze
 
 def run_on(files, env = {})

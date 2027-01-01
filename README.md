@@ -18,7 +18,7 @@ The special `.github` repository of the [caldrion-com](https://github.com/caldri
 - Issue chooser links (`config.yml`): Caldrion website (https://www.caldrion.com); Contact Caldrion (https://www.caldrion.com/contact). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
-- Offline pull request checks (`.ci-local`, `scripts/check-repo.rb`): YAML parses, issue forms and their config have the shape GitHub needs, the Markdown templates' front matter is complete, the profile exists, and every local file a Markdown file links to is there.
+- Offline pull request checks (`.ci-local`, `scripts/check-repo.rb`): YAML parses, issue forms and their config have the shape GitHub needs, the issue forms' "Keep it safe to post" notes are word for word the same, the Markdown templates' front matter is complete, the profile exists, and every local file a Markdown file links to is there.
 
 ## Tech stack
 

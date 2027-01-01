@@ -68,7 +68,7 @@ project-sweeper (keeps every issue and pull request on its project board, and po
 
 ### Contact
 
-[www.caldrion.com/contact](https://www.caldrion.com/contact) for opportunities, partnerships and general enquiries. Please report security issues privately through the same page rather than in a public issue; see our [security policy](https://github.com/caldrion-com/.github/blob/main/SECURITY.md).
+[www.caldrion.com/contact](https://www.caldrion.com/contact) for opportunities, partnerships and general enquiries. Please report security issues privately through the same page rather than in a public issue, starting the message with "Security"; see our [security policy](https://github.com/caldrion-com/.github/blob/main/SECURITY.md).
 
 <sub>Caldrion is a single family office. Nothing here is an offer of securities or investment advice. See our
 <a href="https://www.caldrion.com/disclosures">legal disclosures</a>.</sub>

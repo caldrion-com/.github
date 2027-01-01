@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Keep it safe to post.** Never paste passwords, keys, tokens or anyone's personal details here. Report a security problem in private through the [contact form](https://www.caldrion.com/contact), not in an issue.
+        **Keep it safe to post.** Never paste passwords, keys, tokens or anyone's personal details here. Report a security problem in private, not in an issue: send it through the [contact form](https://www.caldrion.com/contact) and start the message with "Security".
   - type: textarea
     id: problem
     attributes:

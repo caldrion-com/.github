@@ -4,6 +4,8 @@
 #   2. issue forms (.github/ISSUE_TEMPLATE/*.yml) have the shape GitHub needs to show them;
 #      and no "Qn YYYY" option in an issue form is a quarter already past (today is CHECK_REPO_TODAY=YYYY-MM-DD when
 #      set, else the current UTC date), so the Target quarter list is noticed when it goes stale each quarter;
+#      and every issue form carries the same "**Keep it safe to post.**" note (if any form has one, all must, word
+#      for word), so the security-reporting wording in the forms cannot drift apart;
 #   3. the issue chooser config (.github/ISSUE_TEMPLATE/config.yml) is well formed;
 #   4. Markdown issue templates (.github/ISSUE_TEMPLATE/*.md) have front matter with name and about, a known issue
 #      type and a list of labels;
@@ -42,9 +44,9 @@ quarter_label = "Q#{CURRENT_QUARTER % 4 + 1} #{CURRENT_QUARTER / 4}"
 
 FIELD_TYPES = %w[markdown textarea input dropdown checkboxes].freeze
 QUARTER = /\AQ([1-4]) (\d{4})\z/
-now = Time.now.utc
-CURRENT_QUARTER = now.year * 4 + (now.month - 1) / 3
 str = ->(v) { v.is_a?(String) && !v.strip.empty? }
+SAFETY_NOTE = /^\*\*Keep it safe to post\.\*\*.*$/
+safety_notes = {}
 
 Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
   next if File.basename(f, ".*") == "config"
@@ -75,6 +77,8 @@ Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
     end
     if item["type"] == "markdown"
       problems << "#{at}: markdown needs 'attributes.value'" unless str.(attrs["value"])
+      note = attrs["value"].to_s[SAFETY_NOTE]
+      safety_notes[f] ||= note.strip if note
       next
     end
     problems << "#{at}: #{item['type']} needs 'attributes.label'" unless str.(attrs["label"])
@@ -103,6 +107,21 @@ Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
       unless opts.is_a?(Array) && !opts.empty? && opts.all? { |o| o.is_a?(Hash) && str.(o["label"]) }
         problems << "#{at}: checkboxes need 'attributes.options', each with a 'label'"
       end
+    end
+  end
+end
+
+# The forms' "Keep it safe to post." notes tell people how to report a security problem; they must match exactly.
+unless safety_notes.empty?
+  forms = Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.reject { |f| File.basename(f, ".*") == "config" }
+  forms.select { |f| docs[f].is_a?(Hash) }.each do |f|
+    problems << "#{f}: has no '**Keep it safe to post.**' note, which the other issue forms have" unless safety_notes[f]
+  end
+  if safety_notes.values.uniq.size > 1
+    reference = safety_notes.values.group_by(&:itself).max_by { |_, v| v.size }.first
+    safety_notes.each do |f, note|
+      next if note == reference
+      problems << "#{f}: the '**Keep it safe to post.**' note differs from the other issue forms'; use exactly: #{reference}"
     end
   end
 end
