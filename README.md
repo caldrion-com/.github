@@ -67,6 +67,14 @@ Issues are turned off on this repository itself (decided 28 Dec 2026). It is the
 - [All caldrion-com repositories](https://github.com/orgs/caldrion-com/repositories) (the profile describes them).
 - `caldrion-com/.github-private` (private): the members-only organization profile.
 
+The profile's "What we build" table lists live products only: each row needs a true one-line description and a working public link. Three active repositories are left off it on purpose (decided 1 Jan 2027), because none of them has a public product or site to link to yet:
+
+- `newco-aged-care`
+- `publishing`
+- `caldrion-ventures-apps-wedlock`
+
+When one of them goes live, add a row for it to `profile/README.md` with its link, and take it off this list. Archived repositories are not listed.
+
 ## Security
 
 Please do not report a vulnerability in a public issue. Report it privately:
