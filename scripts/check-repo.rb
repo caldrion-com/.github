@@ -9,7 +9,9 @@
 #      type and a list of labels;
 #   5. no dropdown offers a quarter ("Qn YYYY") that has already ended (UTC), so a hand-edited list cannot go stale;
 #   6. the organisation profile (profile/README.md) exists, and every local file a Markdown file
-#      links to (links, images, HTML src/href) exists.
+#      links to (links, images, HTML src/href) exists, including links to this repository's own files by full
+#      GitHub address (https://github.com/caldrion-com/.github/blob/<branch>/<path>, or tree/), which are checked
+#      against the local file.
 # Run from anywhere: ruby scripts/check-repo.rb [root]. The root defaults to this repository; the self-test
 # (scripts/check-repo-test.rb) passes fixture folders. Exits 1 and lists each problem when anything is wrong.
 require "date"
@@ -24,6 +26,9 @@ Dir.chdir(ROOT)
 problems = []
 checked = 0
 md_count = 0
+# Links to this repository's own files by full address (needed where the text is shown outside the repository, such as
+# the organisation page and other repositories' issue forms) map to the local file: group 1 is the path.
+SELF_URL = %r{\Ahttps?://github\.com/caldrion-com/\.github/(?:blob|tree|raw)/[^/?#]+/([^?#]*)}i
 
 yaml_files = Dir.glob("**/*.{yml,yaml}", File::FNM_DOTMATCH).reject { |f| f.start_with?(".git/") }.sort
 docs = {}
@@ -42,8 +47,6 @@ quarter_label = "Q#{CURRENT_QUARTER % 4 + 1} #{CURRENT_QUARTER / 4}"
 
 FIELD_TYPES = %w[markdown textarea input dropdown checkboxes].freeze
 QUARTER = /\AQ([1-4]) (\d{4})\z/
-now = Time.now.utc
-CURRENT_QUARTER = now.year * 4 + (now.month - 1) / 3
 str = ->(v) { v.is_a?(String) && !v.strip.empty? }
 
 Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
@@ -166,6 +169,12 @@ Dir.glob("**/*.md", File::FNM_DOTMATCH).reject { |f| f.start_with?(".git/") }.so
   text = File.read(f, encoding: "UTF-8").gsub(/```.*?```/m, "")
   targets = text.scan(/!?\[[^\]]*\]\(\s*<?([^)\s>]+)/).flatten + text.scan(/\b(?:src|href)\s*=\s*["']([^"']+)["']/i).flatten
   targets.each do |t|
+    if (self_link = t.match(SELF_URL))
+      path = self_link[1].sub(%r{/\z}, "")
+      full = File.join(ROOT, path)
+      problems << "#{f}: links to '#{t}', which does not exist" unless path.empty? || File.exist?(full)
+      next
+    end
     next if t.match?(%r{\A(?:[a-z][a-z0-9+.-]*:|//|#)}i)
     path = t.sub(/[?#].*\z/, "")
     next if path.empty?

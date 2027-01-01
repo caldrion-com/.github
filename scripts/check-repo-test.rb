@@ -31,7 +31,8 @@ YAML
 CLEAN = {
   ".github/ISSUE_TEMPLATE/bug.yml" => FORM,
   ".github/ISSUE_TEMPLATE/config.yml" => CONFIG,
-  "profile/README.md" => "# Profile\n\nSee [the guide](../docs/guide.md).\n",
+  "profile/README.md" => "# Profile\n\nSee [the guide](../docs/guide.md) and " \
+                         "[the same guide](https://github.com/caldrion-com/.github/blob/main/docs/guide.md).\n",
   "docs/guide.md" => "# Guide\n",
 }.freeze
 
@@ -46,6 +47,9 @@ CASES = [
   ["a non-https contact link", { ".github/ISSUE_TEMPLATE/config.yml" => CONFIG.sub("https://", "http://") },
    /contact_links\[0\]: url must start with https:\/\//],
   ["a missing linked file", { "docs/guide.md" => nil }, /profile\/README\.md: links to '\.\.\/docs\/guide\.md', which does not exist/],
+  ["a missing file linked by full address",
+   { "docs/links.md" => "See [it](https://github.com/caldrion-com/.github/blob/main/missing.md).\n" },
+   %r{docs/links\.md: links to 'https://github\.com/caldrion-com/\.github/blob/main/missing\.md', which does not exist}],
   ["a past quarter option",
    { ".github/ISSUE_TEMPLATE/bug.yml" => FORM + "  - type: dropdown\n    id: quarter\n    attributes:\n      label: Target quarter\n" \
                                                 "      options:\n        - Q1 2027\n        - Q2 2027\n" },
