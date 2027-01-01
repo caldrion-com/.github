@@ -18,7 +18,7 @@ The special `.github` repository of the [caldrion-com](https://github.com/caldri
 - Issue chooser links (`config.yml`): Caldrion website (https://www.caldrion.com); Contact Caldrion (https://www.caldrion.com/contact). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
-- Offline pull request checks (`.ci-local`, `scripts/check-repo.rb`): YAML parses, issue forms and their config have the shape GitHub needs, the Markdown templates' front matter is complete, the profile exists, and every local file a Markdown file links to is there.
+- Offline pull request checks (`.ci-local`, `scripts/check-repo.rb`): YAML parses, issue forms and their config have the shape GitHub needs, the Markdown templates' front matter is complete, the profile exists, and every local file a Markdown file links to is there. A GitHub Actions workflow (`.github/workflows/check.yml`) runs the same checks every Monday, so a Target quarter that has ended fails a run even when no pull request is open.
 
 ## Tech stack
 
@@ -37,6 +37,7 @@ profile/caldrion-mark.png                   the organization's mark, used by the
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/pull_request_template.md            default pull request template
+.github/workflows/check.yml                 weekly scheduled run of the checks (and on push to main)
 .ci-local                                   pull request checks Factory runs on a Mac
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)

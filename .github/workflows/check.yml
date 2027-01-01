@@ -1,0 +1,29 @@
+# Runs the offline repository checks (.ci-local) on GitHub's runners every Monday, on every push to main and by hand.
+# Factory runs the same checks on pull requests, but a Target quarter in the Initiative form goes stale on a date, not
+# on a change: this scheduled run fails in the first week of a quarter if the form still offers the one that ended.
+# It writes nothing: a failure shows only as a failed run (GitHub emails the last person to edit this file's schedule).
+name: check
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-repo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: check-repo
+        run: ruby scripts/check-repo.rb
+      - name: check-repo self-test
+        run: ruby scripts/check-repo-test.rb
