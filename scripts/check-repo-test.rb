@@ -43,6 +43,8 @@ CASES = [
    /id 'what' is used twice/],
   ["an ended quarter", { ".github/ISSUE_TEMPLATE/bug.yml" => FORM + "  - type: dropdown\n    id: quarter\n    attributes:\n      label: Quarter\n      options:\n        - Q4 2020\n        - Later\n" },
    /option 'Q4 2020' is a quarter that has ended/],
+  ["an unknown issue type in a form", { ".github/ISSUE_TEMPLATE/bug.yml" => FORM.sub("body:", "type: Epik\nlabels: [needs-triage]\nbody:") },
+   /bug\.yml: type 'Epik' is not one of the organisation's issue types/],
   ["a non-https contact link", { ".github/ISSUE_TEMPLATE/config.yml" => CONFIG.sub("https://", "http://") },
    /contact_links\[0\]: url must start with https:\/\//],
   ["a missing linked file", { "docs/guide.md" => nil }, /profile\/README\.md: links to '\.\.\/docs\/guide\.md', which does not exist/],

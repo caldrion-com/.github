@@ -1,7 +1,8 @@
 #!/usr/bin/env ruby
 # Checks this repository's files offline, with only Ruby's standard library (no installs, no network):
 #   1. every YAML file parses;
-#   2. issue forms (.github/ISSUE_TEMPLATE/*.yml) have the shape GitHub needs to show them;
+#   2. issue forms (.github/ISSUE_TEMPLATE/*.yml) have the shape GitHub needs to show them, a known issue type and a
+#      list of labels;
 #      and no "Qn YYYY" option in an issue form is a quarter already past (today is CHECK_REPO_TODAY=YYYY-MM-DD when
 #      set, else the current UTC date), so the Target quarter list is noticed when it goes stale each quarter;
 #   3. the issue chooser config (.github/ISSUE_TEMPLATE/config.yml) is well formed;
@@ -46,6 +47,18 @@ now = Time.now.utc
 CURRENT_QUARTER = now.year * 4 + (now.month - 1) / 3
 str = ->(v) { v.is_a?(String) && !v.strip.empty? }
 
+# Issue types are the organisation's (Settings > Planning > Issue types, 28 Dec 2026). Issue forms and Markdown
+# templates both set type: and labels:, and GitHub quietly ignores a type it does not know, so both are checked here.
+ISSUE_TYPES = %w[Task Bug Feature Epic Initiative].freeze
+check_type_and_labels = lambda do |f, doc|
+  if doc.key?("type") && !ISSUE_TYPES.include?(doc["type"])
+    problems << "#{f}: type '#{doc['type']}' is not one of the organisation's issue types (#{ISSUE_TYPES.join(', ')})"
+  end
+  if doc.key?("labels") && !(doc["labels"].is_a?(Array) && doc["labels"].all? { |l| str.(l) })
+    problems << "#{f}: 'labels' must be a list of strings"
+  end
+end
+
 Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
   next if File.basename(f, ".*") == "config"
   next unless docs.key?(f)
@@ -56,6 +69,7 @@ Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
     next
   end
   %w[name description].each { |k| problems << "#{f}: '#{k}' must be a non-empty string" unless str.(form[k]) }
+  check_type_and_labels.(f, form)
   body = form["body"]
   unless body.is_a?(Array) && !body.empty?
     problems << "#{f}: 'body' must be a non-empty list"
@@ -130,8 +144,7 @@ Dir.glob(".github/ISSUE_TEMPLATE/config.{yml,yaml}").each do |f|
 end
 
 # Markdown issue templates: GitHub reads the --- front matter and silently leaves a template out of the chooser when
-# it is broken, so check it here. Issue types are the organisation's (Settings > Planning > Issue types, 28 Dec 2026).
-ISSUE_TYPES = %w[Task Bug Feature Epic Initiative].freeze
+# it is broken, so check it here.
 Dir.glob(".github/ISSUE_TEMPLATE/*.md").sort.each do |f|
   checked += 1
   m = File.read(f, encoding: "UTF-8").match(/\A---\r?\n(.*?)^---\s*$/m)
@@ -150,12 +163,7 @@ Dir.glob(".github/ISSUE_TEMPLATE/*.md").sort.each do |f|
     next
   end
   %w[name about].each { |k| problems << "#{f}: '#{k}' must be a non-empty string" unless str.(fm[k]) }
-  if fm.key?("type") && !ISSUE_TYPES.include?(fm["type"])
-    problems << "#{f}: type '#{fm['type']}' is not one of the organisation's issue types (#{ISSUE_TYPES.join(', ')})"
-  end
-  if fm.key?("labels") && !(fm["labels"].is_a?(Array) && fm["labels"].all? { |l| str.(l) })
-    problems << "#{f}: 'labels' must be a list of strings"
-  end
+  check_type_and_labels.(f, fm)
 end
 
 problems << "profile/README.md is missing (GitHub shows it on the organisation page)" unless File.file?("profile/README.md")
