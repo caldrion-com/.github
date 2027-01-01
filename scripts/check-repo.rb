@@ -41,9 +41,6 @@ CURRENT_QUARTER = TODAY.year * 4 + (TODAY.month - 1) / 3
 quarter_label = "Q#{CURRENT_QUARTER % 4 + 1} #{CURRENT_QUARTER / 4}"
 
 FIELD_TYPES = %w[markdown textarea input dropdown checkboxes].freeze
-QUARTER = /\AQ([1-4]) (\d{4})\z/
-now = Time.now.utc
-CURRENT_QUARTER = now.year * 4 + (now.month - 1) / 3
 str = ->(v) { v.is_a?(String) && !v.strip.empty? }
 
 Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
@@ -94,11 +91,6 @@ Dir.glob(".github/ISSUE_TEMPLATE/*.{yml,yaml}").sort.each do |f|
     case item["type"]
     when "dropdown"
       problems << "#{at}: dropdown needs a non-empty 'attributes.options' list" unless opts.is_a?(Array) && !opts.empty?
-      Array(opts).each do |o|
-        m = o.to_s.strip.match(QUARTER)
-        next unless m && m[2].to_i * 4 + m[1].to_i - 1 < CURRENT_QUARTER
-        problems << "#{at}: option '#{o}' is a quarter that has ended; remove it and add the next one"
-      end
     when "checkboxes"
       unless opts.is_a?(Array) && !opts.empty? && opts.all? { |o| o.is_a?(Hash) && str.(o["label"]) }
         problems << "#{at}: checkboxes need 'attributes.options', each with a 'label'"

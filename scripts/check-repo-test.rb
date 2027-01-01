@@ -42,7 +42,7 @@ CASES = [
   ["a duplicate id", { ".github/ISSUE_TEMPLATE/bug.yml" => FORM + "  - type: input\n    id: what\n    attributes:\n      label: Again\n" },
    /id 'what' is used twice/],
   ["an ended quarter", { ".github/ISSUE_TEMPLATE/bug.yml" => FORM + "  - type: dropdown\n    id: quarter\n    attributes:\n      label: Quarter\n      options:\n        - Q4 2020\n        - Later\n" },
-   /option 'Q4 2020' is a quarter that has ended/],
+   /option 'Q4 2020' is a past quarter/],
   ["a non-https contact link", { ".github/ISSUE_TEMPLATE/config.yml" => CONFIG.sub("https://", "http://") },
    /contact_links\[0\]: url must start with https:\/\//],
   ["a missing linked file", { "docs/guide.md" => nil }, /profile\/README\.md: links to '\.\.\/docs\/guide\.md', which does not exist/],
